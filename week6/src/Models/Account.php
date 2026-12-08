@@ -34,7 +34,10 @@ class Account
         if ($amount <= 0 || $amount > $this->balance) {
             return false;
         }
-
+protected function deductBalance(float $amount): void
+{
+    $this->balance -= $amount;
+}
         $this->balance -= $amount;
 
         return true;
