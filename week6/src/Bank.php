@@ -56,5 +56,23 @@ class Bank
 ));      
 
     return true;
+public function deposit(Account $account, float $amount): bool
+{
+    if ($amount <= 0) {
+        return false;
+    }
+
+    $account->deposit($amount);
+
+    $this->addTransaction(new Transaction(
+        uniqid('TRX'),
+        'Deposit',
+        $amount,
+        date('Y-m-d H:i:s')
+    ));
+
+    return true;
+}        
+        
 }
 }
