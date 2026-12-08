@@ -1,7 +1,4 @@
-
-
 <?php
-
 class Transaction
 {
     public string $transactionId;
