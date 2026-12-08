@@ -73,6 +73,24 @@ public function deposit(Account $account, float $amount): bool
 
     return true;
 }        
-        
+public function withdraw(Account $account, float $amount): bool
+{
+    if ($amount <= 0) {
+        return false;
+    }
+
+    if (!$account->withdraw($amount)) {
+        return false;
+    }
+
+    $this->addTransaction(new Transaction(
+        uniqid('TRX'),
+        'Withdrawal',
+        $amount,
+        date('Y-m-d H:i:s')
+    ));
+
+    return true;
+}        
 }
 }
