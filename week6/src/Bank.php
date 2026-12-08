@@ -48,6 +48,12 @@ class Bank
     }
 
     $receiver->deposit($amount);
+  $this->addTransaction(new Transaction(
+    uniqid('TRX'),
+    'Transfer',
+    $amount,
+    date('Y-m-d H:i:s')
+));      
 
     return true;
 }
