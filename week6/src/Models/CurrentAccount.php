@@ -33,9 +33,12 @@ class CurrentAccount extends Account
     }
 
     private function withdrawWithOverdraft(float $amount): bool
-    {
-        // We'll implement the balance adjustment next.
-        return false;
+{
+    $this->deductBalance($amount);
+
+    return true;
+}
+    
     }
 }
 
