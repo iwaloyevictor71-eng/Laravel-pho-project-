@@ -34,4 +34,21 @@ class Bank
     {
         return $this->transactions;
     }
+    public function transfer(
+    Account $sender,
+    Account $receiver,
+    float $amount
+): bool {
+    if ($amount <= 0 || $sender->getBalance() < $amount) {
+        return false;
+    }
+
+    if (!$sender->withdraw($amount)) {
+        return false;
+    }
+
+    $receiver->deposit($amount);
+
+    return true;
+}
 }
